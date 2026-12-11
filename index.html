@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daanish Nair | Full-Stack Engineer</title>
+<meta name="claude:search" content="A dark, space-themed developer portfolio with an animated starfield, a glowing purple black-hole arc, and rotating tech-stack icons orbiting beside the headline. Has About, Skills and Projects sections. Similar in style to modern animated full-stack developer portfolio templates.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#07041a;--ink:#f3f1ff;--mute:#a6a1c8;--violet:#8b5cf6;--sky:#22b8e6;--line:rgba(160,140,255,.22);--card:rgba(255,255,255,.05);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.glow{position:absolute;top:0;left:50%;width:min(900px,140vw);height:420px;transform:translateX(-50%);z-index:1;pointer-events:none;
+ background:radial-gradient(ellipse 50% 60% at 50% 0%,#fff 0%,#c9b4ff 12%,#7c4dff 32%,rgba(90,40,200,.35) 55%,transparent 75%);filter:blur(10px);animation:pulse 6s ease-in-out infinite}
+.glow::after{content:"";position:absolute;left:50%;top:0;width:260px;height:150px;transform:translateX(-50%);background:var(--bg);border-radius:0 0 260px 260px;filter:blur(6px)}
+@keyframes pulse{50%{opacity:.75;transform:translateX(-50%) scale(1.05)}}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+.glow::before{content:"";position:absolute;left:50%;top:-40px;width:640px;height:300px;margin-left:-320px;border-radius:50%;background:conic-gradient(from var(--a),transparent 0%,#a78bfa 12%,#fff 22%,#22b8e6 34%,transparent 48%,#8b5cf6 66%,#fff 78%,transparent 92%);filter:blur(12px);opacity:.75;-webkit-mask:radial-gradient(ellipse at 50% 50%,transparent 36%,#000 52%,transparent 74%);mask:radial-gradient(ellipse at 50% 50%,transparent 36%,#000 52%,transparent 74%);animation:swirl 9s linear infinite}
+@keyframes swirl{to{--a:360deg}}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:14px 4vw;padding-top:calc(14px + env(safe-area-inset-top,0px));background:linear-gradient(var(--bg),transparent)}
+.brand{font-weight:700}
+.pill{display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(20,12,60,.6);backdrop-filter:blur(8px)}
+.pill a{color:var(--ink);text-decoration:none;padding:6px 20px;border-radius:999px;transition:background .2s}
+.pill a:hover,.pill a:focus-visible{background:rgba(139,92,246,.35);outline:none}
+.social{display:flex;gap:14px}
+.social a{color:var(--ink);text-decoration:none;font-size:14px;opacity:.8}
+main{position:relative;z-index:2}
+section{padding:110px 6vw;max-width:1200px;margin:0 auto}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;max-width:1300px}
+.badge{display:inline-block;padding:6px 14px;border:1px solid var(--violet);border-radius:999px;font-size:13px;background:rgba(139,92,246,.15)}
+h1{font-size:clamp(38px,5.5vw,68px);line-height:1.08;margin:22px 0;letter-spacing:-.02em}
+.grad{background:linear-gradient(90deg,var(--violet),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);max-width:34em;font-size:18px}
+.btn{display:inline-block;margin-top:24px;padding:12px 34px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(#2a1470,#1a0d4d);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 8px 30px rgba(139,92,246,.45);outline:none}
+.orbit{position:relative;width:min(480px,90vw);aspect-ratio:1;margin:auto}
+.ring{position:absolute;inset:0;border:1px solid var(--line);border-radius:50%}
+.ring.r2{inset:20%}
+.spin{position:absolute;inset:0;animation:spin 40s linear infinite}
+.tile{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-32px;display:grid;place-items:center;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:17px;backdrop-filter:blur(4px)}
+.tile span{display:block;animation:spin 40s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+h2{font-size:clamp(28px,4vw,44px);margin:0 0 28px;letter-spacing:-.01em}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;color:var(--mute);font-size:17px}
+.about p{margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);transition:border-color .2s,transform .2s}
+.chip:hover{border-color:var(--violet);transform:translateY(-3px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--violet);box-shadow:0 14px 40px rgba(110,70,230,.3)}
+.card h3{margin:0 0 8px}
+.card p{color:var(--mute);margin:0 0 14px}
+.tag{display:block;font-size:13px;color:var(--sky)}
+.links{display:flex;gap:14px;margin-top:16px}
+.links a{color:var(--ink);font-size:14px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;transition:background .2s}
+.links a:hover,.links a:focus-visible{background:rgba(139,92,246,.35);outline:none}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+footer{position:relative;z-index:2;text-align:center;padding:40px;color:var(--mute);font-size:14px}
+.sub{color:var(--mute);margin:-14px 0 28px;font-size:18px}
+.neb{position:fixed;z-index:0;border-radius:50%;filter:blur(90px);opacity:.32;pointer-events:none;will-change:transform}
+.n1{width:50vw;height:50vw;left:-10vw;top:18vh;background:#5b21b6;animation:drift1 24s ease-in-out infinite alternate}
+.n2{width:45vw;height:45vw;right:-10vw;top:45vh;background:#0e7490;animation:drift2 30s ease-in-out infinite alternate}
+.n3{width:35vw;height:35vw;left:30vw;bottom:-10vh;background:#be185d;opacity:.2;animation:drift1 36s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(18vw,12vh) scale(1.25)}}
+@keyframes drift2{to{transform:translate(-20vw,-14vh) scale(.85)}}
+.marq{overflow:hidden;margin:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:14px;width:max-content;animation:slide 38s linear infinite}
+.marq.rev .track{animation-direction:reverse;animation-duration:46s}
+.marq:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.split p{color:var(--mute);font-size:17px}
+.lockwrap{display:grid;place-items:center;height:300px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 50% 60%,rgba(139,92,246,.25),transparent 65%)}
+.lock{position:relative;width:110px;height:90px;margin-top:50px;border-radius:14px;background:linear-gradient(#5b3bd6,#2a1470);box-shadow:0 0 60px rgba(139,92,246,.7);animation:bob 4s ease-in-out infinite}
+.lock::before{content:"";position:absolute;left:50%;top:-52px;width:66px;height:70px;margin-left:-33px;border:12px solid #c9b4ff;border-bottom:0;border-radius:40px 40px 0 0;animation:shackle 5s ease-in-out infinite}
+.lock::after{content:"";position:absolute;left:50%;top:28px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#07041a;box-shadow:0 14px 0 -4px #07041a}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes shackle{0%,55%{top:-52px}70%,90%{top:-68px}100%{top:-52px}}
+.cipher{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(18px,2.4vw,26px);padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--sky);min-height:120px;overflow-wrap:anywhere}
+.fcols{display:flex;flex-wrap:wrap;justify-content:center;gap:60px;margin-bottom:28px;text-align:left}
+.fcols h4{margin:0 0 10px;color:var(--ink)}
+.fcols a{display:block;color:var(--mute);text-decoration:none;margin:6px 0}
+.fcols a:hover{color:var(--ink)}
+@media(max-width:820px){.hero,.about,.split{grid-template-columns:1fr}.pill a{padding:6px 12px}.social{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="neb n1" aria-hidden="true"></div><div class="neb n2" aria-hidden="true"></div><div class="neb n3" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+<nav>
+ <div class="brand">Daanish Nair</div>
+ <div class="pill"><a href="#about">About me</a><a href="#skills">Skills</a><a href="#projects">Projects</a></div>
+ <div class="social"><a href="https://github.com/Daanish4237" target="_blank" rel="noopener">GitHub</a></div>
+</nav>
+<main>
+ <section class="hero" id="top">
+  <div>
+   <span class="badge">&#10024; Full-Stack Engineer Portfolio</span>
+   <h1>Building <span class="grad">the best</span><br>project experience</h1>
+   <p class="lead">I'm Daanish, a full-stack engineer who builds web apps, from online stores to live tracking tools. Take a look at my projects and skills.</p>
+   <a class="btn" href="#about">Learn more</a>
+  </div>
+  <div class="orbit" id="orbit"><div class="ring"></div><div class="ring r2"></div><div class="spin" id="spin"></div></div>
+ </section>
+
+ <section id="about" class="reveal">
+  <h2>About me</h2>
+  <div class="about">
+   <div><p>I studied Software Engineering at Asia Pacific University in Malaysia, and I build projects on my own alongside my studies.</p>
+   <p>I also do freelance IT repair and software work, so I am used to fixing real problems for real people.</p></div>
+   <div><p>My projects include a jewellery store with Stripe payments, a live bus tracker, and a game that teaches Python.</p><p>I'm looking for a full-stack or software engineering role in Malaysia.</p></div>
+  </div>
+ </section>
+
+ <section id="skills" class="reveal">
+  <h2>Think better with Next.js</h2>
+  <p class="sub">Making apps with modern technologies</p>
+  <div class="marq"><div class="track" id="row1"></div></div>
+  <div class="marq rev"><div class="track" id="row2"></div></div>
+  <div class="marq"><div class="track" id="row3"></div></div>
+ </section>
+
+ <section id="security" class="reveal">
+  <div class="split">
+   <div><span class="badge">Performance &amp; Security</span><h2 style="margin-top:18px">Fast and safe by default</h2>
+   <p>My stores and apps use secure logins with two-factor sign-in, protected payments through Stripe, and fast pages hosted on Vercel.</p></div>
+   <div class="lockwrap" aria-hidden="true"><div class="lock"></div></div>
+  </div>
+ </section>
+
+ <section id="encryption" class="reveal">
+  <h2>Encryption</h2>
+  <p class="sub">Your data stays protected from sign-in to checkout</p>
+  <div class="cipher" id="cipher" data-text="Payments, passwords and customer details are encrypted and never stored in plain text." aria-label="Payments, passwords and customer details are encrypted and never stored in plain text."></div>
+ </section>
+
+ <section id="projects" class="reveal">
+  <h2>Projects</h2>
+  <div class="grid">
+   <article class="card"><h3>Happy Paws Shelter</h3><p>An animal shelter website with a voice assistant. Visitors can talk to it, hear answers read out loud, and jump to the animal it mentions.</p><span class="tag">JavaScript &middot; Cloudflare Workers AI &middot; Web Speech API</span><div class="links"><a href="https://animal-shelter.daanishnair0.workers.dev/" target="_blank" rel="noopener">View live</a></div></article>
+   <article class="card"><h3>Soho Jewels</h3><p>A jewellery online store with Stripe payments, an admin dashboard, customer reviews and 2FA.</p><span class="tag">Next.js &middot; Prisma &middot; PostgreSQL &middot; Stripe</span><div class="links"><a href="https://soho-jewels-beta.vercel.app/" target="_blank" rel="noopener">View live</a><a href="https://github.com/Daanish4237/Commerce-Website" target="_blank" rel="noopener">View code</a></div></article>
+   <article class="card"><h3>Bus Tracking System</h3><p>Passengers pick a route and drop-off stop, then watch the bus move on a live map that updates every 10 seconds.</p><span class="tag">TypeScript &middot; Vite &middot; Node.js &middot; Express</span><div class="links"><a href="https://bus-tracking-system-wheat.vercel.app/" target="_blank" rel="noopener">View live</a><a href="https://github.com/Daanish4237/bus-tracking-system" target="_blank" rel="noopener">View code</a></div></article>
+   <article class="card"><h3>Coding with Cats</h3><p>A browser game that teaches Python through 15 levels, using a visual block editor.</p><span class="tag">JavaScript &middot; Blockly &middot; Pyodide &middot; Phaser 3</span><div class="links"><a href="https://coding-with-cats-main.vercel.app/" target="_blank" rel="noopener">View live</a><a href="https://github.com/Daanish4237/Coding-with-Cats-main" target="_blank" rel="noopener">View code</a></div></article>
+   <article class="card"><h3>TaskFlow</h3><p>A productivity app with task management, time tracking, goals, team collaboration and an analytics dashboard.</p><span class="tag">PHP &middot; MySQL &middot; JavaScript &middot; Chart.js</span><div class="links"><a href="https://github.com/Daanish4237/Goal-Tracking-Website" target="_blank" rel="noopener">View code</a></div></article>
+   <article class="card"><h3>DragonForge PCs</h3><p>A landing page for a custom PC builder, with WhatsApp enquiries built in.</p><span class="tag">HTML &middot; CSS &middot; JavaScript</span><div class="links"><a href="https://dragonforgepcs.vercel.app/" target="_blank" rel="noopener">View live</a><a href="https://github.com/Daanish4237/Business-Website" target="_blank" rel="noopener">View code</a></div></article>
+  </div>
+ </section>
+</main>
+<footer><div class="fcols"><div><h4>Navigate</h4><a href="#about">About me</a><a href="#skills">Skills</a><a href="#projects">Projects</a></div><div><h4>Social media</h4><a href="https://github.com/Daanish4237" target="_blank" rel="noopener">GitHub</a></div></div>&copy; Daanish Nair. All rights reserved.</footer>
+
+<script>
+// Starfield
+var c=document.getElementById('stars'),x=c.getContext('2d'),S=[],H=[],mx=0,my=0,boost=0,lastY=scrollY,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){c.width=innerWidth;c.height=innerHeight;S=[];for(var i=0;i<240;i++)S.push({x:Math.random()*c.width,y:Math.random()*c.height,z:Math.random()*.9+.1,p:Math.random()*6.28,s:Math.random()*.03+.005})}
+size();addEventListener('resize',size);
+addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+addEventListener('scroll',function(){boost=Math.min(Math.abs(scrollY-lastY),70);lastY=scrollY},{passive:true});
+function draw(){x.clearRect(0,0,c.width,c.height);
+ boost*=.92;
+ S.forEach(function(s){
+  if(!RM){s.p+=s.s;s.y+=s.z*(.18+boost*.22);s.x+=s.z*.06;if(s.y>c.height+20){s.y=-20;s.x=Math.random()*c.width}if(s.x>c.width+20)s.x=-20}
+  var px=s.x-mx*50*s.z,py=s.y-my*50*s.z;
+  x.globalAlpha=.3+.7*Math.abs(Math.sin(s.p));x.fillStyle='#fff';
+  if(boost>5&&!RM){x.strokeStyle='#cbb8ff';x.lineWidth=s.z*1.4;x.beginPath();x.moveTo(px,py);x.lineTo(px,py-boost*s.z*1.6);x.stroke()}
+  x.beginPath();x.arc(px,py,s.z*1.5,0,6.28);x.fill()});
+ if(!RM&&Math.random()<.008)H.push({x:Math.random()*c.width,y:Math.random()*c.height*.5,vx:9+Math.random()*5,vy:4+Math.random()*3,l:1});
+ H=H.filter(function(h){h.x+=h.vx;h.y+=h.vy;h.l-=.018;if(h.l<=0)return false;var g=x.createLinearGradient(h.x,h.y,h.x-h.vx*9,h.y-h.vy*9);g.addColorStop(0,'rgba(255,255,255,'+h.l+')');g.addColorStop(1,'rgba(139,92,246,0)');x.globalAlpha=1;x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(h.x,h.y);x.lineTo(h.x-h.vx*9,h.y-h.vy*9);x.stroke();return true});
+ requestAnimationFrame(draw)}
+draw();
+// Orbiting tech tiles
+var tech=['Next','React','TS','JS','Node','SQL','PHP','Git'],sp=document.getElementById('spin');
+tech.forEach(function(t,i){var a=i*360/tech.length,r=i%2?32:46;var d=document.createElement('div');d.className='tile';d.style.transform='rotate('+a+'deg) translate('+(r*4.8)+'px) rotate(-'+a+'deg)';d.innerHTML='<span>'+t+'</span>';sp.appendChild(d)});
+// Skill chips
+var rows=[['HTML','CSS','JavaScript','Tailwind CSS','React','TypeScript','Next.js','Framer Motion'],['Node.js','Express','PostgreSQL','MySQL','Prisma','PHP','Stripe','NextAuth'],['Three.js','Vite','Vitest','Blockly','Phaser 3','Chart.js','Git & GitHub','Vercel','Cloudflare']];
+rows.forEach(function(r,i){var t=document.getElementById('row'+(i+1));r.concat(r).concat(r).concat(r).forEach(function(s){var e=document.createElement('span');e.className='chip';e.textContent=s;t.appendChild(e)})});
+// Reveal on scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
+// Encryption text scramble
+var ci=document.getElementById('cipher'),G='ABCDEF0123456789#$%&*+=?';
+function scramble(){var t=ci.getAttribute('data-text'),f=0;var iv=setInterval(function(){f++;var n=Math.floor(f/1.2);ci.textContent=t.split('').map(function(ch,i){return ch===' '||i<n?ch:G[Math.floor(Math.random()*G.length)]}).join('');if(n>=t.length)clearInterval(iv)},35)}
+ci.textContent='................';
+new IntersectionObserver(function(es,o){if(es[0].isIntersecting){scramble();o.disconnect()}},{threshold:.5}).observe(ci);
+// Parallax: glow drifts up and fades as you scroll
+var gl=document.querySelector('.glow'),gx=0,gy=0;
+addEventListener('scroll',function(){var y=Math.min(scrollY,600);gl.style.top=(-y*.4)+'px';gl.style.opacity=1-y/700},{passive:true});
+(function f(){if(!RM){gx+=(mx*70-gx)*.06;gy+=(my*30-gy)*.06;gl.style.translate=gx+'px '+gy+'px'}requestAnimationFrame(f)})();
+</script>
+</body>
+</html>
